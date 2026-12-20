@@ -8,6 +8,21 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='none' stroke='%23335e7e' stroke-width='3' d='M0 21H6L11 10L18 33L25 5L30 21H40'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
+  <style>
+    #home { display: flow-root; min-height: 0; padding-top: clamp(36px, 7vw, 82px) }
+    #home .portrait {
+      float: left;
+      width: 28%;
+      margin: 0 clamp(20px, 3vw, 36px) 16px 0;
+      aspect-ratio: 5 / 6;
+      border-radius: 2px;
+    }
+    #home #bio { max-width: none; font-size: clamp(1.05rem, 1.55vw, 1.25rem); line-height: 1.65 }
+    #home #bio p:first-child { margin-top: 0 }
+    @media (max-width: 600px) {
+      #home .portrait { width: 36%; margin: 4px 16px 8px 0 }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -32,13 +47,13 @@
   <main class="wrap" id="content" tabindex="-1">
     <noscript>JavaScript is needed to load this page. <a href="./data.json">Read the text version</a>.</noscript>
     <p id="status" role="status" hidden></p>
-    <section id="home" aria-labelledby="title">
+    <section id="home" aria-label="About Ellison Fortin">
       <div class="intro">
-        <h1 id="title">Ellison Fortin</h1>
-        <p id="affiliation"></p>
+        <h1 id="title" hidden></h1>
+        <p id="affiliation" hidden></p>
+        <div class="portrait"><img id="photo" alt="Ellison Fortin" width="380" height="456"></div>
         <div id="bio"></div>
       </div>
-      <div class="portrait"><img id="photo" alt="Ellison Fortin" width="480" height="570"></div>
     </section>
   </main>
 </body>
