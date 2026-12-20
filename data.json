@@ -1,0 +1,95 @@
+{
+  "name": "Ellison Fortin",
+  "affiliation": "Electrical Engineering · University of Vermont",
+  "photo": "./profile.jpg",
+  "portraitSource": "https://static.wixstatic.com/media/e8dd61_d3b3943b921f45abaf74e9100eb21217~mv2.png/v1/fill/w_429,h_752,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/DSC-0539_edited.png",
+  "linkedin": "https://www.linkedin.com/in/ellison-f-8b6b80259/",
+  "bio": [
+    "I study electrical engineering in Burlington, Vermont. For UVM AERO’s electric Formula SAE car, I’m building a data logger to track wheel speed and suspension travel through each corner.",
+    "Outside the lab, I run trails, swim, and train for triathlons."
+  ],
+  "resume": [
+    {
+      "group": "Education",
+      "entries": [
+        {
+          "title": "University of Vermont",
+          "date": "Expected May 2027",
+          "text": "B.S. in Electrical Engineering, Burlington, VT"
+        }
+      ]
+    },
+    {
+      "group": "Projects",
+      "entries": [
+        {
+          "title": "UVM AERO · Formula SAE",
+          "date": "2026",
+          "text": "Developed STM32 firmware to log four suspension sensors and a Hall-effect wheel sensor. Recorded data in binary blocks on a microSD card and wrote tools to convert runs to CSV for analysis."
+        },
+        {
+          "title": "BlueLightning · Electric bicycle",
+          "text": "Designing a hub motor and controller for a campus e-bike using KiCad for the circuit layout."
+        },
+        {
+          "title": "Optimization research",
+          "text": "Tuned the step size of an Adam-based algorithm and tested Adadelta as an alternative for a research poster."
+        }
+      ]
+    },
+    {
+      "group": "Experience",
+      "entries": [
+        {
+          "title": "Wilkins Harley-Davidson",
+          "date": "Summer 2025",
+          "text": "Worked in parts and receiving at the dealership in Barre, Vermont."
+        }
+      ]
+    },
+    {
+      "group": "Skills",
+      "entries": [
+        {
+          "title": "Embedded systems",
+          "text": "C, STM32, Arduino, SPI, ADC, DMA, and hardware timers"
+        },
+        {
+          "title": "Design and analysis",
+          "text": "KiCad, LTspice, MATLAB, and Python"
+        }
+      ]
+    }
+  ],
+  "interests": [
+    {
+      "title": "Sensor data",
+      "icon": "signal",
+      "text": "I like tracing a measurement all the way from a voltage on a pin to a plot I can read after a test run."
+    },
+    {
+      "title": "Electric bicycles",
+      "icon": "bike",
+      "text": "I’m interested in how a motor controller changes the feel of a bike, especially when starting on a hill."
+    },
+    {
+      "title": "Triathlon",
+      "icon": "trail",
+      "text": "I enjoy the mix of swimming, cycling, and running. When I have a choice, I take the trail."
+    }
+  ],
+  "goals": [
+    {
+      "title": "Academic",
+      "text": "Finish my electrical engineering degree at UVM and put what I’ve learned about signals and circuits to work on the car."
+    },
+    {
+      "title": "Engineering",
+      "text": "Test the data logger through a full run and check for missing samples when the microSD card slows down."
+    },
+    {
+      "title": "Career",
+      "text": "Work on embedded systems for electric transportation, with time at the bench as well as in the field."
+    }
+  ]
+}
