@@ -10,27 +10,29 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#home">Skip to content</a>
+  <a class="skip" href="#content">Skip to content</a>
   <canvas id="waves" aria-hidden="true"></canvas>
 
   <header>
     <nav class="wrap" aria-label="Main">
-      <a class="name" href="#home" aria-current="location">Ellison Fortin</a>
+      <a class="name" href="./index.html" aria-current="page">Ellison Fortin</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="links">
         Menu <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 6h16M1 12h16"/></svg>
       </button>
       <div id="links">
-        <a href="#resume">Resume</a>
+        <a href="./resume.html">Resume</a>
+        <a href="./portfolio.html">Portfolio</a>
         <a href="https://github.com/enfortin" target="_blank" rel="noopener noreferrer" aria-label="Git (opens in a new tab)">Git</a>
-        <a href="#interest">Interest</a>
-        <a href="#goals">Goals</a>
+        <a href="./interest.html">Interest</a>
+        <a href="./goals.html">Goals</a>
       </div>
     </nav>
   </header>
 
-  <main class="wrap">
-    <noscript>JavaScript is needed to load this profile. <a href="./data.json">Read the text version</a>.</noscript>
-    <section id="home" tabindex="-1" aria-labelledby="title">
+  <main class="wrap" id="content" tabindex="-1">
+    <noscript>JavaScript is needed to load this page. <a href="./data.json">Read the text version</a>.</noscript>
+    <p id="status" role="status" hidden></p>
+    <section id="home" aria-labelledby="title">
       <div class="intro">
         <h1 id="title">Ellison Fortin</h1>
         <p id="affiliation"></p>
@@ -48,31 +50,6 @@
       </div>
       <div class="portrait"><img id="photo" alt="Ellison Fortin" width="480" height="570"></div>
     </section>
-    <p id="status" role="status" hidden></p>
-
-    <section id="resume" tabindex="-1" aria-labelledby="resume-heading">
-      <div class="heading">
-        <h2 id="resume-heading">Resume</h2>
-        <a id="pdf" hidden download="Ellison-Fortin-Resume.pdf">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-          Download PDF
-        </a>
-      </div>
-      <div id="experience"></div>
-    </section>
-
-    <section id="interest" tabindex="-1" aria-labelledby="interest-heading">
-      <h2 id="interest-heading">Interests</h2>
-      <div id="topics"></div>
-    </section>
-    <section id="goals" tabindex="-1" aria-labelledby="goals-heading">
-      <h2 id="goals-heading">Goals</h2>
-      <div id="plans"></div>
-    </section>
   </main>
-  <footer class="wrap">
-    <span id="credit"></span>
-    <a href="#home">Back to top ↑</a>
-  </footer>
 </body>
 </html>
