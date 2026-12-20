@@ -9,50 +9,24 @@ function element(tag, text, className) {
 }
 
 function renderProfile(data) {
-  $('.name').textContent = $('#title').textContent = data.name;
+  $('#title').textContent = data.name;
   $('#affiliation').textContent = data.affiliation;
   $('#bio').replaceChildren(...data.bio.map(p => element('p', p)));
-  $('#credit').textContent = '© ' + new Date().getFullYear() + ' ' + data.name;
   const linkedin = new URL(data.linkedin);
   if (linkedin.protocol === 'https:') $('#linkedin').href = linkedin.href;
 
   const image = $('#photo');
   image.alt = data.name;
   image.onerror = () => {
-    if (data.portraitSource && !image.classList.contains('original')) {
-      image.classList.add('original');
-      image.crossOrigin = 'anonymous';
-      image.onload = () => {
-        image.onload = null;
-        const portrait = document.createElement('canvas');
-        portrait.width = 380;
-        portrait.height = 456;
-        const ctx = portrait.getContext('2d');
-        const sky = ctx.createLinearGradient(0, 0, 380, 456);
-        sky.addColorStop(0, '#eaf0f4');
-        sky.addColorStop(1, '#d1dce4');
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, 380, 456);
-        ctx.drawImage(image, 16, 260, 380, 456, 0, 0, 380, 456);
-        const download = element('a');
-        download.href = portrait.toDataURL('image/jpeg', .96);
-        download.download = 'profile.jpg';
-        download.title = 'Download portrait';
-        download.setAttribute('aria-label', 'Download portrait');
-        image.replaceWith(download);
-        download.append(image);
-      };
-      image.src = data.portraitSource;
-    } else {
-      image.parentElement.hidden = true;
-    }
+    image.onerror = null;
+    image.parentElement.hidden = true;
   };
-  image.src = data.photo;
+  image.src = data.portraits?.[data.photo] || data.photo;
 }
 
 function row(heading, body) {
   const block = element('div', null, 'row');
-  block.append(element('h3', heading), body);
+  block.append(element('h2', heading), body);
   return block;
 }
 
@@ -62,7 +36,7 @@ function renderResume(groups) {
     for (const { title, date, text } of entries) {
       const item = element('article');
       const head = element('div', null, 'entry');
-      head.append(element('h4', title));
+      head.append(element('h3', title));
       if (date) head.append(element('span', date));
       item.append(head, element('p', text));
       list.append(item);
@@ -71,33 +45,15 @@ function renderResume(groups) {
   }
 }
 
-function illustration(key) {
-  const paths = {
-    signal: 'M1 18H55 M4 18Q11 -9 18 18T32 18T46 18L50 18 M12 5V31 M26 5V31 M40 5V31',
-    bike: 'M19 24a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M53 24a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M11 24l10-14h17L26 24H11M26 24L18 5m-5 0h10M45 24 36 4h7',
-    trail: 'M1 30 20 5l9 12 8-10 18 23M12 16l5 1 3-4 4 4 3-2 M20 30l9-13M1 30h54'
-  };
-  if (!paths[key]) return null;
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  const path = document.createElementNS(ns, 'path');
-  svg.setAttribute('viewBox', '0 0 56 36');
-  svg.setAttribute('aria-hidden', 'true');
-  path.setAttribute('d', paths[key]);
-  svg.append(path);
-  return svg;
-}
-
-function renderLists({ interests, goals }) {
-  for (const { title, text, icon } of interests) {
-    const item = element('article');
-    const sketch = illustration(icon);
-    if (sketch) item.append(sketch);
-    item.append(element('h3', title), element('p', text));
-    $('#topics').append(item);
-  }
-  for (const { title, text } of goals) {
-    $('#plans').append(row(title, element('p', text)));
+// Each collection accepts plain paragraphs or { "title": "...", "text": "..." } entries.
+function renderCollection(target, entries) {
+  const list = $(target);
+  for (const entry of entries) {
+    if (typeof entry === 'string') {
+      list.append(element('p', entry, 'paragraph'));
+    } else {
+      list.append(row(entry.title, element('p', entry.text)));
+    }
   }
 }
 
@@ -119,7 +75,7 @@ function setupMenu() {
   $('nav').addEventListener('focusout', event => {
     if (!event.currentTarget.contains(event.relatedTarget)) close();
   });
-  matchMedia('(max-width: 590px)').addEventListener('change', close);
+  matchMedia('(max-width: 680px)').addEventListener('change', close);
 }
 
 function revealContent() {
@@ -132,7 +88,7 @@ function revealContent() {
       }
     }
   });
-  document.querySelectorAll('.row, #topics article, h2').forEach(node => {
+  document.querySelectorAll('.intro, .portrait, .row, .paragraph, .page-title').forEach(node => {
     node.classList.add('reveal');
     observer.observe(node);
   });
@@ -143,7 +99,7 @@ function wavePainter() {
   const canvas = $('#waves');
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};
-  let width, height, ratio, baseline, amplitude, last;
+  let width, height, ratio, baseline, amplitude, last, overText;
 
   return (scroll, resize) => {
     if (resize) {
@@ -153,9 +109,11 @@ function wavePainter() {
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const home = $('#home');
-      const band = parseFloat(getComputedStyle(home).paddingBottom);
-      baseline = Math.min(height * .9, home.getBoundingClientRect().bottom + scroll - band / 2);
+      const section = $('main section');
+      const band = parseFloat(getComputedStyle(section).paddingBottom);
+      const bandCenter = section.getBoundingClientRect().bottom + scroll - band / 2;
+      baseline = Math.min(height * .92, Math.max(height * .82, bandCenter));
+      overText = bandCenter > height || section.id === 'resume';
       amplitude = Math.min(band * .28, width * .063, 63);
     }
     const phase = motion.matches ? 0 : scroll * .0027;
@@ -164,7 +122,7 @@ function wavePainter() {
     ctx.clearRect(0, 0, width, height);
     const center = baseline - 32 * Math.sin(phase);
     const fade = Math.min(1, scroll / Math.max(1, amplitude * 2));
-    const opacity = motion.matches ? .48 : 1 - .63 * fade;
+    const opacity = overText ? .16 : motion.matches ? .48 : 1 - .8 * fade;
     const y = (t, k) => center + amplitude * (
       .73 * Math.sin(10 * t + phase - .35 + .92 * k) +
       .34 * Math.cos(15 * t - phase * .7 + k) +
@@ -193,42 +151,34 @@ function wavePainter() {
   };
 }
 
-function trackPage() {
-  const links = [...document.querySelectorAll('nav a[href^="#"]')];
-  const sections = links.map(a => $(a.hash));
+// Only schedule work when a frame is needed. Reduced motion uses a still drawing.
+function setupWaves() {
   const paint = wavePainter();
-  const header = $('header');
-  let pending = false, resized = true, current;
-  function frame() {
-    pending = false;
-    const scroll = window.scrollY;
-    const cursor = header.offsetHeight + innerHeight * .23;
-    const bottom = scroll + innerHeight >= document.documentElement.scrollHeight - 2;
-    let active = links[0];
-    sections.forEach((section, i) => {
-      if (bottom || section.getBoundingClientRect().top <= cursor) active = links[i];
-    });
-    if (active !== current) {
-      links.forEach(a => a.removeAttribute('aria-current'));
-      active.setAttribute('aria-current', 'location');
-      current = active;
-    }
-    paint(scroll, resized);
-    resized = false;
-  }
+  let pending = false;
+  let resized = true;
+
   function schedule() {
-    if (!pending) requestAnimationFrame(frame);
+    if (pending) return;
     pending = true;
+    requestAnimationFrame(() => {
+      paint(window.scrollY, resized);
+      resized = false;
+      pending = false;
+    });
   }
+
   function resize() {
     resized = true;
     schedule();
   }
-  window.addEventListener('scroll', schedule, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    if (!motion.matches) schedule();
+  }, { passive: true });
   window.addEventListener('resize', resize);
   motion.addEventListener('change', resize);
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe($('#home'));
-  frame();
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe($('main'));
+  schedule();
 }
 
 // A small text PDF with selectable type. Everything in the file is ASCII,
@@ -317,27 +267,40 @@ function resumePDF(data) {
   return new Blob([pdf], { type: 'application/pdf' });
 }
 
+function setupDownload(data) {
+  const pdf = resumePDF(data);
+  const reader = new FileReader();
+  reader.addEventListener('load', () => {
+    $('#pdf').href = reader.result;
+    $('#pdf').hidden = false;
+  });
+  reader.readAsDataURL(pdf);
+}
+
 async function start() {
   setupMenu();
   try {
     const response = await fetch('./data.json');
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const data = await response.json();
-    renderProfile(data);
-    renderResume(data.resume);
-    renderLists(data);
-    $('#pdf').href = URL.createObjectURL(resumePDF(data));
-    $('#pdf').hidden = false;
+    $('.name').textContent = data.name;
+    if ($('#home')) renderProfile(data);
+    if ($('#resume')) {
+      renderResume(data.resume);
+      setupDownload(data);
+      $('#credit').textContent = '© ' + new Date().getFullYear() + ' ' + data.name;
+    }
+    if ($('#portfolio')) renderCollection('#projects', data.portfolio);
+    if ($('#interest')) renderCollection('#topics', data.interests);
+    if ($('#goals')) renderCollection('#plans', data.goals);
   } catch (error) {
     console.error('Could not load profile', error);
-    $('#status').textContent = 'This profile couldn’t load. Please refresh or visit GitHub using the link above.';
+    $('#status').textContent = 'This page couldn’t load. Please refresh or visit GitHub using the link above.';
     $('#status').hidden = false;
     return;
   }
   revealContent();
-  trackPage();
-  const target = [...document.querySelectorAll('main section')].find(s => '#' + s.id === location.hash);
-  if (target) target.scrollIntoView({ behavior: 'instant' });
+  setupWaves();
 }
 
 start();
