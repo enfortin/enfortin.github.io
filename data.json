@@ -6,59 +6,6 @@
   "bio": [
     "I'm an Electrical Engineering Senior at the University of Vermont, passionate about developing sustainable technologies for a sustainable future."
   ],
-  "resume": [
-    {
-      "group": "Education",
-      "entries": [
-        {
-          "title": "University of Vermont",
-          "date": "Expected May 2027",
-          "text": "B.S. in Electrical Engineering, Burlington, VT"
-        }
-      ]
-    },
-    {
-      "group": "Projects",
-      "entries": [
-        {
-          "title": "UVM AERO · Formula SAE",
-          "date": "2026",
-          "text": "Developed STM32 firmware to log four suspension sensors and a Hall-effect wheel sensor. Recorded data in binary blocks on a microSD card and wrote tools to convert runs to CSV for analysis."
-        },
-        {
-          "title": "BlueLightning · Electric bicycle",
-          "text": "Designing a hub motor and controller for a campus e-bike using KiCad for the circuit layout."
-        },
-        {
-          "title": "Optimization research",
-          "text": "Tuned the step size of an Adam-based algorithm and tested Adadelta as an alternative for a research poster."
-        }
-      ]
-    },
-    {
-      "group": "Experience",
-      "entries": [
-        {
-          "title": "Wilkins Harley-Davidson",
-          "date": "Summer 2025",
-          "text": "Worked in parts and receiving at the dealership in Barre, Vermont."
-        }
-      ]
-    },
-    {
-      "group": "Skills",
-      "entries": [
-        {
-          "title": "Embedded systems",
-          "text": "C, STM32, Arduino, SPI, ADC, DMA, and hardware timers"
-        },
-        {
-          "title": "Design and analysis",
-          "text": "KiCad, LTspice, MATLAB, and Python"
-        }
-      ]
-    }
-  ],
   "portfolio": [],
   "interests": [],
   "goals": [],
