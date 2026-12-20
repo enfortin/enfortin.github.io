@@ -12,8 +12,6 @@ function renderProfile(data) {
   $('#title').textContent = data.name;
   $('#affiliation').textContent = data.affiliation;
   $('#bio').replaceChildren(...data.bio.map(p => element('p', p)));
-  const linkedin = new URL(data.linkedin);
-  if (linkedin.protocol === 'https:') $('#linkedin').href = linkedin.href;
 
   const image = $('#photo');
   image.alt = data.name;
