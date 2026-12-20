@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ellison Fortin’s electrical engineering projects at the University of Vermont, from electric bike motor control to embedded systems.">
+<title>Ellison Fortin | Electrical Engineering</title>
+<style>
+:root{--ink:#111f2a;--mint:#ace6d2;--paper:#f5f3ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid #e9963a;outline-offset:4px}
+.wrap{width:min(1100px,88%);margin:auto}
+header,.hero,footer{background:var(--ink);color:white}
+nav,footer .wrap{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:20px}
+nav{border-bottom:1px solid #52616b}.links{display:flex;gap:22px}
+nav a,footer a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}
+.hero .wrap,.feature,.about .wrap{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:7%}
+.hero .wrap{padding:clamp(40px,6vw,82px) 0}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.06;letter-spacing:-.05em}
+h1{font-size:clamp(3.6rem,8vw,7rem);font-weight:580;margin:18px 0}
+.kicker{font:600 .78rem/1.5 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+.hero .kicker{color:var(--mint)}.intro{max-width:42ch;color:#d4dfe3;font-size:1.15rem}
+.cta{display:inline-block;margin-top:27px;background:var(--mint);padding:11px 20px;text-decoration:none;color:var(--ink);font-weight:650}
+.portrait{background:#28414c;width:100%;height:clamp(300px,37vw,460px);object-fit:contain;border-radius:48% 48% 3px 3px}
+.content{padding:clamp(48px,7vw,90px) 0}h2{font-size:clamp(2.8rem,5.5vw,4.8rem);margin-bottom:30px}
+.feature{grid-template-columns:1.1fr 1fr;gap:0;background:#dce8e3}.feature img{width:100%;display:block;aspect-ratio:1.5;object-fit:cover}
+.feature div{padding:clamp(24px,4vw,48px)}.feature h3{font-size:clamp(2.2rem,4.3vw,3.7rem);margin:12px 0}
+.grid{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.grid article{border-top:1px solid #a2ada9;padding-top:18px}.grid h3{font-size:1.45rem}.grid p{margin-top:10px;color:#425563}
+.about{background:#e1e8e3}.about .wrap{grid-template-columns:1fr 1.4fr;align-items:start}.about p+p{margin-top:14px}
+@media(max-width:700px){.hero .wrap,.feature,.about .wrap{grid-template-columns:1fr;gap:0}.portrait{height:320px;margin-top:30px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.links{gap:14px}nav,footer{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation"><strong>Ellison Fortin</strong><div class="links"><a href="#projects">Projects</a><a href="#about">About</a></div></nav></header>
+<main>
+<section class="hero"><div class="wrap"><div><p class="kicker">Electrical engineering · UVM</p><h1>Hi, I’m<br>Ellison Fortin.</h1><p class="intro">I study electrical engineering at the University of Vermont. I build circuits and write firmware, with a particular interest in sustainable transportation.</p><a class="cta" href="#projects">Explore my projects ↓</a></div><img class="portrait" src="https://static.wixstatic.com/media/e8dd61_d3b3943b921f45abaf74e9100eb21217~mv2.png/v1/fill/w_429,h_752,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/DSC-0539_edited.png" alt="Ellison Fortin"></div></section>
+<section class="content wrap" id="projects"><h2>Projects</h2>
+<article class="feature"><img src="https://static.wixstatic.com/media/e8dd61_02f65cfb298343d3babb3285fa7d63e4~mv2.jpg/v1/fill/w_725,h_574,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/Image-empty-state.jpg" alt="BlueLightning electric bike project"><div><p class="kicker">Motor control · In progress</p><h3>BlueLightning</h3><p>I’m designing an electric bike hub motor and controller for getting around campus. I use KiCad to work through the controller design.</p></div></article>
+<div class="grid">
+<article><h3>Smart alarm clock</h3><p>I combined multiple components into an alarm clock designed to make waking up more accessible.</p></article>
+<article><h3>Arduino to Raspberry Pi</h3><p>I wrote code to send packets of data from an Arduino to a Raspberry Pi over Bluetooth.</p></article>
+<article><h3>Optimization tuning</h3><p>For a research poster, I tuned the step size of an Adam-based algorithm and tested Adadelta as an alternative.</p></article>
+<article><h3>Analog joystick</h3><p>I mapped analog joystick readings to the color of an RGB LED.</p></article>
+<article><h3>Stepper motor control</h3><p>I used a joystick to control both the speed and direction of a stepper motor.</p></article>
+<article><h3>LightSwitch</h3><p>I used an iPhone app and a Bluetooth connection to switch my bedroom light on and off.</p></article>
+</div></section>
+<section class="content about" id="about"><div class="wrap"><h2>About me</h2><div><p>My projects grew out of coursework at UVM and my involvement in IEEE. I use Arduino for sensor integration, KiCad for circuit design, LTspice for simulation, and Python for working through engineering equations.</p><p>Outside the lab, I enjoy trail running, swimming, and triathlon.</p></div></div></section>
+</main>
+<footer><div class="wrap"><strong>Ellison Fortin</strong><div class="links"><a href="https://github.com/enfortin">GitHub ↗</a><a href="https://www.linkedin.com/in/ellison-f-8b6b80259/">LinkedIn ↗</a></div></div></footer>
+</body>
+</html>
