@@ -282,7 +282,7 @@ async function start() {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const data = await response.json();
     $('.name').textContent = data.name;
-    if ($('#home')) renderProfile(data);
+    if ($('#home') && !$('#bio')?.hasAttribute('data-visual')) renderProfile(data);
     if ($('#resume')) {
       renderResume(data.resume);
       setupDownload(data);
@@ -290,7 +290,7 @@ async function start() {
     }
     if ($('#portfolio')) renderCollection('#projects', data.portfolio);
     if ($('#interest')) renderCollection('#topics', data.interests);
-    if ($('#goals')) renderCollection('#plans', data.goals);
+    if ($('#impossible-list')) renderCollection('#impossible-list-items', data.impossibleList);
   } catch (error) {
     console.error('Could not load profile', error);
     $('#status').textContent = 'This page couldn’t load. Please refresh or visit GitHub using the link above.';

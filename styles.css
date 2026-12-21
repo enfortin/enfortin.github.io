@@ -114,11 +114,11 @@ nav a:hover::after, #links [aria-current]::after { transform: scaleX(1) }
 
 .heading { gap: 18px; flex-wrap: wrap }
 #pdf { font-size: .97rem }
-#resume, #portfolio, #interest, #goals {
+#resume, #portfolio, #interest, #impossible-list {
   padding-block: var(--space) var(--band);
 }
 #resume { padding-bottom: 68px }
-#experience, #projects, #plans, #topics { margin-top: 32px }
+#experience, #projects, #impossible-list-items, #topics { margin-top: 32px }
 .row {
   display: grid;
   grid-template-columns: 25% 1fr;
@@ -133,7 +133,7 @@ nav a:hover::after, #links [aria-current]::after { transform: scaleX(1) }
 .row article + article { margin-top: 25px }
 article p { margin-top: 6px; max-width: 70ch }
 .paragraph { max-width: 66ch; font-size: 1.1rem; margin-block: 1em }
-#projects:empty, #topics:empty, #plans:empty { border-top: 1px solid var(--line) }
+#projects:empty, #topics:empty, #impossible-list-items:empty { border-top: 1px solid var(--line) }
 footer { border-top: 1px solid var(--line); padding-block: 30px; font-size: .92rem; color: var(--muted) }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -159,8 +159,8 @@ footer { border-top: 1px solid var(--line); padding-block: 30px; font-size: .92r
   #links { gap: 18px; font-size: .96rem }
   .row { grid-template-columns: 1fr; gap: 13px }
   .entry { flex-wrap: wrap; gap: 4px 12px }
-  #experience, #projects, #plans, #topics { margin-top: 24px }
-  #plans .row { gap: 5px }
+  #experience, #projects, #impossible-list-items, #topics { margin-top: 24px }
+  #impossible-list-items .row { gap: 5px }
   .portrait img { object-position: center 15% }
   .row { padding: 22px 0 }
 }
